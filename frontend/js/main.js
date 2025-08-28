@@ -1,60 +1,4 @@
-// Portfolio data
-const portfolioData = [
-    {
-        id: 1,
-        title: "E-Commerce Platform",
-        description: "A full-stack e-commerce platform built with React and Node.js. Features include user authentication, product management, and payment integration.",
-        image: "🛒",
-        technologies: ["React", "Node.js", "MongoDB", "Stripe"],
-        liveUrl: "#",
-        githubUrl: "#"
-    },
-    {
-        id: 2,
-        title: "Task Management App",
-        description: "A collaborative task management application with real-time updates, drag-and-drop functionality, and team collaboration features.",
-        image: "📋",
-        technologies: ["Vue.js", "Express.js", "Socket.io", "PostgreSQL"],
-        liveUrl: "#",
-        githubUrl: "#"
-    },
-    {
-        id: 3,
-        title: "Weather Dashboard",
-        description: "A responsive weather dashboard that displays current weather conditions and forecasts using multiple weather APIs.",
-        image: "🌤️",
-        technologies: ["JavaScript", "HTML5", "CSS3", "Weather API"],
-        liveUrl: "#",
-        githubUrl: "#"
-    },
-    {
-        id: 4,
-        title: "Blog Platform",
-        description: "A modern blog platform with markdown support, user authentication, and admin dashboard for content management.",
-        image: "📝",
-        technologies: ["React", "Node.js", "MongoDB", "Markdown"],
-        liveUrl: "#",
-        githubUrl: "#"
-    },
-    {
-        id: 5,
-        title: "Portfolio Website",
-        description: "A responsive portfolio website showcasing projects and skills with modern design and smooth animations.",
-        image: "💼",
-        technologies: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-        liveUrl: "#",
-        githubUrl: "#"
-    },
-    {
-        id: 6,
-        title: "Chat Application",
-        description: "Real-time chat application with user authentication, message history, and file sharing capabilities.",
-        image: "💬",
-        technologies: ["React", "Node.js", "Socket.io", "MongoDB"],
-        liveUrl: "#",
-        githubUrl: "#"
-    }
-];
+// Minimal JS for basic interactivity (student-friendly)
 
 // DOM Elements
 const hamburger = document.querySelector('.hamburger');
@@ -93,63 +37,10 @@ navLinks.forEach(link => {
     });
 });
 
-// Load Portfolio Items
-async function loadPortfolio() {
-    if (!portfolioGrid) {
-        return;
-    }
-    portfolioGrid.innerHTML = '';
-    const items = await getPortfolioItems();
-    const list = Array.isArray(items) ? items : portfolioData;
-    
-    list.forEach(item => {
-        const portfolioItem = document.createElement('div');
-        portfolioItem.className = 'portfolio-item';
-        portfolioItem.innerHTML = `
-            <div class="portfolio-image">
-                ${item.image}
-            </div>
-            <div class="portfolio-content">
-                <h3 class="portfolio-title">${item.title}</h3>
-                <p class="portfolio-description">${item.description}</p>
-                <div class="portfolio-links">
-                    <a href="${item.liveUrl}" target="_blank">Live Demo</a>
-                    <a href="${item.githubUrl}" target="_blank">GitHub</a>
-                </div>
-            </div>
-        `;
-        portfolioGrid.appendChild(portfolioItem);
-    });
-}
+// No portfolio/grid used in the simplified site
 
 // Contact Form Handling
-if (contactForm) {
-contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    
-    const formData = new FormData(contactForm);
-    const contactData = {
-        name: formData.get('name'),
-        email: formData.get('email'),
-        subject: formData.get('subject'),
-        message: formData.get('message')
-    };
-    
-    try {
-        const result = await sendContactMessage(contactData);
-        const successMessage = (result && result.message) || 'Message sent successfully!';
-        showNotification(successMessage, 'success');
-        
-        // Reset form
-        contactForm.reset();
-        
-    } catch (error) {
-        console.error('Error sending message:', error);
-        const errorMessage = error?.message || 'Error sending message. Please try again.';
-        showNotification(errorMessage, 'error');
-    }
-});
-}
+// No contact form in the simplified site
 
 // Notification System
 function showNotification(message, type = 'info') {
@@ -216,11 +107,8 @@ const observer = new IntersectionObserver((entries) => {
 
 // Observe elements for animation
 document.addEventListener('DOMContentLoaded', () => {
-    // Load portfolio
-    loadPortfolio();
-    
     // Add animation classes to elements
-    const animateElements = document.querySelectorAll('.skill-category, .portfolio-item, .about-stats .stat, .experience-item, .education-item');
+    const animateElements = document.querySelectorAll('.skill-category, .experience-item, .education-item');
     
     animateElements.forEach(el => {
         el.style.opacity = '0';
@@ -282,52 +170,4 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 });
 
-// Backend API functions (for future integration)
-const API_BASE_URL = 'http://localhost:3001/api';
-
-async function sendContactMessage(contactData) {
-    try {
-        const response = await fetch(`${API_BASE_URL}/contact`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(contactData)
-        });
-        
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        
-        return await response.json();
-    } catch (error) {
-        console.error('Error:', error);
-        throw error;
-    }
-}
-
-async function getPortfolioItems() {
-    try {
-        const response = await fetch(`${API_BASE_URL}/portfolio`);
-        if (!response.ok) {
-            throw new Error('Network response was not ok');
-        }
-        const json = await response.json();
-        if (json && json.success && Array.isArray(json.data)) {
-            return json.data;
-        }
-        return portfolioData;
-    } catch (error) {
-        console.error('Error:', error);
-        // Return default portfolio data if API fails
-        return portfolioData;
-    }
-}
-
-// Export functions for potential use in other modules
-window.profileWebsite = {
-    sendContactMessage,
-    getPortfolioItems,
-    showNotification,
-    loadPortfolio
-}; 
+// No backend/API usage in the simplified site
